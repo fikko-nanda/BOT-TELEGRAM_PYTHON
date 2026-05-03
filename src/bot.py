@@ -12,6 +12,7 @@ from telegram.ext import (
     MessageHandler,
     filters,
 )
+from telegram.helpers import escape_markdown
 
 from src.config import GOOGLE_SHEETS_CREDENTIALS_FILE, GOOGLE_SPREADSHEET_NAME, TELEGRAM_BOT_TOKEN
 from src.parser import parse_order_message
@@ -116,15 +117,19 @@ async def handle_order_message(update: Update, context: ContextTypes.DEFAULT_TYP
         await update.message.reply_text(f"❌ Gagal menyimpan order: {e}")
         return
 
+    def esc(s: str) -> str:
+        return escape_markdown(s, version=1)
+
     items_text = "\n".join(
-        f"  • {item.produk} — {item.qty} pcs" for item in order.items
+        f"  • {esc(item.produk)} — {item.qty} pcs" for item in order.items
     )
     total_qty = sum(item.qty for item in order.items)
+    customer_escaped = esc(order.customer)
 
     await update.message.reply_text(
         f"✅ *Order berhasil disimpan!*\n\n"
         f"📅 Tanggal: {order.tanggal.strftime('%d-%m-%Y')}\n"
-        f"👤 Customer: {order.customer}\n"
+        f"👤 Customer: {customer_escaped}\n"
         f"📦 Produk:\n{items_text}\n\n"
         f"📊 Total item: {total_qty} pcs ({rows_added} baris ditambahkan)\n\n"
         f"Ketik /rekap untuk melihat rekap produk.",

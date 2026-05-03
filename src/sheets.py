@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gspread
 from google.oauth2.service_account import Credentials
+from telegram.helpers import escape_markdown
 
 from src.parser import Order
 
@@ -189,9 +190,12 @@ class SheetsClient:
         if len(data) <= 1:
             return "Belum ada data rekap."
 
+        def esc(s: str) -> str:
+            return escape_markdown(str(s), version=1)
+
         lines = ["📊 *Rekap Produk Keluar:*\n"]
         for row in data[1:]:
             if len(row) >= 3 and row[1]:
-                lines.append(f"  {row[0]}. {row[1]} — *{row[2]}* pcs")
+                lines.append(f"  {row[0]}. {esc(row[1])} — *{row[2]}* pcs")
 
         return "\n".join(lines)
