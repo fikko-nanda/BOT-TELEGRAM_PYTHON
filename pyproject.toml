@@ -1,0 +1,17 @@
+[project]
+name = "telegram-order-bot"
+version = "1.0.0"
+description = "Telegram bot untuk input order otomatis ke Google Sheets dengan rekap dan grafik"
+requires-python = ">=3.10"
+dependencies = [
+    "python-telegram-bot>=21.0",
+    "gspread>=6.0",
+    "google-auth>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
